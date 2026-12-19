@@ -4,7 +4,7 @@
 
 A manual typewriter in the browser, driven by a physical simulation of its mechanism, built to teach how the machine works. Goal: type on it, and examine any part of a keystroke in see-through, exploded, sliced and slow-motion views, with a guided tour. Non-goals: copying a particular model; simulating paper or ribbon as bodies; typebar jams. Stack: TypeScript, Vite, three.js; the physics in `src/sim` has no browser dependency and runs under Node for tests.
 
-Read at session start: `docs/learning/lessons.md`, then the newest entries of `docs/devlog/summary.md`. The model is described in `docs/physics.md` (section map at its top).
+Read at session start: `docs/learning/lessons.md`. The model is described in `docs/physics.md` (section map at its top).
 
 <!-- FLEET-CANON:BEGIN sha=870b9c6be9bd generated from ../fleet/FLEET.md by `npm run sync-canon` — do not edit inside this block; this repo's own rules go in docs/policies/local-rules.md -->
 ## Fleet constitution
@@ -52,7 +52,7 @@ The designated coordinator reads `../fleet/docs/skills/coordinator.md` before pl
 
 ## Gates
 
-- `npm run check`: type-checks `src` and `tests`, then runs the physics tests (solver against closed forms; keystroke and typing behaviour).
+- `npm run check`: type-checks `src` and `tests`, then runs the physics and architecture-hygiene tests (solver against closed forms; keystroke and typing behaviour; `src/sim` isolation from three.js and DOM globals).
 - `npm run build`: type-check plus production build; must succeed before a commit that touches `src`.
 - `scripts/smoke.sh` (needs the dev server on port 5179 and the Playwright CLI): real key events must appear as the same text on the page, at real-time speed, with no console errors. Run it after any change to `src/ui`, `src/view` or the typist.
 - Visual or interactive changes: look at them in a foreground or headless browser at full resolution (see lessons: the in-app browser pane throttles when hidden). `scripts/walk-tour.sh` walks the tour with the Playwright CLI and saves a screenshot per step under `output/playwright/tour/`; it fails if a step does not finish or never reaches the moment its text describes.
